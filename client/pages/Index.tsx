@@ -131,12 +131,17 @@ function Index() {
                     ))}
                   </div>
 
-                  <div className="text-center pt-4">
-                    <button className="flex items-center justify-center space-x-2 text-orange-400 hover:text-orange-300 transition-colors font-medium group">
+                  <div className="text-center pt-6">
+                    <button className="flex items-center justify-center space-x-2 text-orange-400 hover:text-orange-300 transition-colors font-medium group mx-auto">
                       <span>Explore All Features</span>
                       <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
                     </button>
                   </div>
+                </div>
+
+                {/* Bottom indicator dot */}
+                <div className="flex justify-center mt-6">
+                  <div className="w-2 h-2 bg-green-500 rounded-full"></div>
                 </div>
               </div>
             </div>
