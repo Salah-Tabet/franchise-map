@@ -5,12 +5,24 @@ import { config } from "dotenv";
 // Load environment variables
 config({ path: ".env" });
 
-if (!process.env.DATABASE_URL) {
-  throw new Error('DATABASE_URL is not defined');
-}
+// Get database URL with fallback for development
+const getDatabaseUrl = () => {
+  const dbUrl = process.env.DATABASE_URL;
+  
+  if (!dbUrl) {
+    console.warn('DATABASE_URL not found. Using mock database for development.');
+    return null;
+  }
+  
+  return dbUrl;
+};
 
-// Create Neon SQL client - specific to Neon
-const sql = neon(process.env.DATABASE_URL);
+const databaseUrl = getDatabaseUrl();
+
+// Create Neon SQL client only if DATABASE_URL is available
+const sql = databaseUrl ? neon(databaseUrl) : null;
 
 // Create Drizzle instance with neon-http adapter
-export const db = drizzle({ client: sql });
+export const db = sql ? drizzle({ client: sql }) : null;
+
+export const isDatabaseAvailable = !!sql;
