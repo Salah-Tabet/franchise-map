@@ -1,19 +1,14 @@
 [build]
-  base = "."
-  command = "npm run build && pip install -r api/requirements.txt"
-  functions = "api/netlify/functions"
-  publish = "client/dist"
+  command = "npm run build"
+  functions = "netlify/functions"
+  publish = "dist/spa"
 
 [build.environment]
-  PYTHON_VERSION = "3.11"
   NODE_VERSION = "18"
-
-[functions]
-  included_files = ["api/**"]
 
 [[redirects]]
   from = "/api/*"
-  to = "/.netlify/functions/app/:splat"
+  to = "/.netlify/functions/api/:splat"
   status = 200
 
 [[redirects]]
@@ -21,16 +16,16 @@
   to = "/index.html"
   status = 200
 
+[functions]
+  directory = "netlify/functions"
+  
 [dev]
-  command = "concurrently \"npm run dev\" \"cd api && python app.py\""
+  command = "npm run dev"
   port = 8080
-  targetPort = 8080
-  framework = "#custom"
-  autoLaunch = false
-
+  
 [[headers]]
   for = "/api/*"
   [headers.values]
     Access-Control-Allow-Origin = "*"
+    Access-Control-Allow-Headers = "Content-Type"
     Access-Control-Allow-Methods = "GET, POST, PUT, DELETE, OPTIONS"
-    Access-Control-Allow-Headers = "Content-Type, Authorization"
