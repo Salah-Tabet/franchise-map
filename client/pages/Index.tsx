@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { ArrowRight, Play, Check, MapPin, Brain, FileText, BarChart3, Sparkles } from "lucide-react";
+import Footer from "../components/Footer";
 
 function Index() {
   const [email, setEmail] = useState("");
@@ -223,6 +224,9 @@ function Index() {
           </div>
         </div>
       </section>
+
+      {/* Footer */}
+      <Footer />
     </div>
   );
 }
