@@ -1,5 +1,5 @@
-import express from 'express';
-import cors from 'cors';
+import express from "express";
+import cors from "cors";
 
 export function createServer() {
   const app = express();
@@ -8,12 +8,15 @@ export function createServer() {
   app.use(express.json());
 
   // Demo routes
-  app.get('/api/ping', (req, res) => {
-    res.json({ message: 'pong' });
+  app.get("/api/ping", (req, res) => {
+    res.json({ message: "pong" });
   });
 
-  app.get('/api/demo', (req, res) => {
-    res.json({ message: 'Hello from demo endpoint!', timestamp: new Date().toISOString() });
+  app.get("/api/demo", (req, res) => {
+    res.json({
+      message: "Hello from demo endpoint!",
+      timestamp: new Date().toISOString(),
+    });
   });
 
   return app;
