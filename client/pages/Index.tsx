@@ -3,8 +3,6 @@ import { ArrowRight, Play, Check, MapPin, Brain, FileText, BarChart3, Sparkles }
 import Footer from "../components/Footer";
 
 function Index() {
-  const [email, setEmail] = useState("");
-
   const features = [
     {
       icon: MapPin,
@@ -38,27 +36,22 @@ function Index() {
     "Setup in 5 minutes"
   ];
 
-  const handleEmailSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    console.log("Email submitted:", email);
-  };
-
   return (
     <div className="min-h-screen">
       {/* Hero Section with Dark Blue Gradient Background */}
-      <section className="bg-hero-gradient relative overflow-hidden">
+      <section className="bg-hero-gradient relative overflow-hidden min-h-screen flex items-center">
         {/* Background decorative elements */}
         <div className="absolute inset-0 opacity-10">
           <div className="absolute top-20 right-20 w-72 h-72 bg-blue-400 rounded-full blur-3xl animate-float"></div>
           <div className="absolute bottom-20 left-20 w-96 h-96 bg-green-400 rounded-full blur-3xl animate-float stagger-2"></div>
         </div>
-
+        
         {/* Decorative dots */}
         <div className="absolute top-40 right-32 w-2 h-2 bg-orange-400 rounded-full animate-pulse"></div>
         <div className="absolute bottom-80 right-20 w-3 h-3 bg-yellow-400 rounded-full animate-pulse stagger-1"></div>
         <div className="absolute top-80 right-40 w-1.5 h-1.5 bg-green-400 rounded-full animate-pulse stagger-2"></div>
         
-        <div className="container mx-auto px-4 py-16 lg:py-24 relative">
+        <div className="container mx-auto px-4 py-16 relative">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             {/* Left Column - Hero Content */}
             <div className="space-y-8 animate-fadeInLeft">
@@ -87,7 +80,7 @@ function Index() {
                   <span>Start Free Trial</span>
                   <ArrowRight className="h-5 w-5 group-hover:translate-x-1 transition-transform" />
                 </button>
-
+                
                 <button className="flex items-center justify-center space-x-3 px-8 py-4 bg-green-500 text-white rounded-lg hover:bg-green-600 transition-colors font-semibold">
                   <Play className="h-5 w-5" />
                   <span>Experience Live Demo</span>
@@ -138,7 +131,7 @@ function Index() {
                     </button>
                   </div>
                 </div>
-
+                
                 {/* Bottom indicator dot */}
                 <div className="flex justify-center mt-6">
                   <div className="w-2 h-2 bg-green-500 rounded-full"></div>
@@ -156,82 +149,6 @@ function Index() {
               d="M0,64L48,58.7C96,53,192,43,288,48C384,53,480,75,576,80C672,85,768,75,864,64C960,53,1056,43,1152,42.7C1248,43,1344,53,1392,58.7L1440,64L1440,120L1392,120C1344,120,1248,120,1152,120C1056,120,960,120,864,120C768,120,672,120,576,120C480,120,384,120,288,120C192,120,96,120,48,120L0,120Z"
             />
           </svg>
-        </div>
-      </section>
-
-      {/* Features Showcase Section */}
-      <section className="py-20 bg-white">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-16 animate-fadeInUp">
-            <h2 className="text-4xl font-bold text-gray-900 mb-4">
-              Why Choose FranchiseMap?
-            </h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              Join thousands of franchise professionals who trust our AI-powered platform 
-              to make smarter expansion decisions and accelerate growth.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {[
-              {
-                title: "95% Accuracy Rate",
-                description: "Our AI models deliver industry-leading accuracy in territory analysis and candidate scoring.",
-                stat: "95%"
-              },
-              {
-                title: "500+ Franchise Brands",
-                description: "Trusted by over 500 franchise brands across 50+ industries worldwide.",
-                stat: "500+"
-              },
-              {
-                title: "10,000+ Territories",
-                description: "Successfully analyzed and mapped territories generating billions in franchise revenue.",
-                stat: "10K+"
-              }
-            ].map((item, index) => (
-              <div key={index} className={`text-center p-8 hover-lift animate-fadeInUp stagger-${index + 1}`}>
-                <div className="text-5xl font-bold text-brand-blue mb-4">{item.stat}</div>
-                <h3 className="text-xl font-semibold text-gray-900 mb-3">{item.title}</h3>
-                <p className="text-gray-600">{item.description}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Newsletter/CTA Section */}
-      <section className="py-20 bg-gray-50">
-        <div className="container mx-auto px-4 text-center">
-          <div className="max-w-2xl mx-auto animate-fadeInUp">
-            <h2 className="text-4xl font-bold text-gray-900 mb-4">
-              Ready to Scale Your Franchise?
-            </h2>
-            <p className="text-xl text-gray-600 mb-8">
-              Join leading franchise brands using AI to accelerate their expansion.
-            </p>
-            
-            <form onSubmit={handleEmailSubmit} className="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
-              <input
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="Enter your email"
-                className="flex-1 px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-blue"
-                required
-              />
-              <button
-                type="submit"
-                className="px-8 py-3 bg-brand-blue text-white rounded-lg hover:bg-blue-700 transition-colors font-semibold"
-              >
-                Get Started
-              </button>
-            </form>
-            
-            <p className="text-sm text-gray-500 mt-4">
-              No credit card required • 14-day free trial • Cancel anytime
-            </p>
-          </div>
         </div>
       </section>
 
