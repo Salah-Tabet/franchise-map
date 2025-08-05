@@ -1,19 +1,12 @@
 import { useState, useEffect } from "react";
 import { MapPin, TrendingUp, Users, DollarSign, Zap, ChevronRight } from "lucide-react";
-
-interface TerritoryData {
-  location: string;
-  score: number;
-  population: number;
-  medianIncome: number;
-  competition: number;
-  growthRate: number;
-}
+import { TerritoryAnalysisResponse, TerritoryAnalysisRequest } from "@shared/api";
 
 function TerritoryAnalysis() {
   const [selectedTerritory, setSelectedTerritory] = useState<string>("");
-  const [territoryData, setTerritoryData] = useState<TerritoryData | null>(null);
+  const [territoryData, setTerritoryData] = useState<TerritoryAnalysisResponse | null>(null);
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   const mockTerritories = [
     "Austin, TX",
@@ -25,18 +18,34 @@ function TerritoryAnalysis() {
 
   const analyzeTerritory = async (location: string) => {
     setLoading(true);
-    // Simulate API call
-    setTimeout(() => {
-      setTerritoryData({
+    setError(null);
+    
+    try {
+      const request: TerritoryAnalysisRequest = {
         location,
-        score: Math.floor(Math.random() * 40) + 60, // 60-100
-        population: Math.floor(Math.random() * 500000) + 100000,
-        medianIncome: Math.floor(Math.random() * 30000) + 45000,
-        competition: Math.floor(Math.random() * 20) + 5,
-        growthRate: (Math.random() * 8 + 2).toFixed(1) + "%"
+        userId: 1 // Mock user ID
+      };
+
+      const response = await fetch('/api/territory/analyze', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(request),
       });
+
+      if (!response.ok) {
+        throw new Error(`Analysis failed: ${response.statusText}`);
+      }
+
+      const data: TerritoryAnalysisResponse = await response.json();
+      setTerritoryData(data);
+    } catch (err) {
+      console.error('Territory analysis error:', err);
+      setError(err instanceof Error ? err.message : 'Failed to analyze territory');
+    } finally {
       setLoading(false);
-    }, 1500);
+    }
   };
 
   const getScoreColor = (score: number) => {
@@ -95,10 +104,24 @@ function TerritoryAnalysis() {
 
           {/* Analysis Results */}
           <div className="lg:col-span-2">
-            {loading ? (
+            {error ? (
+              <div className="bg-card p-8 rounded-lg border border-border">
+                <div className="text-center text-red-500">
+                  <p className="text-lg font-medium mb-2">Analysis Failed</p>
+                  <p className="text-sm">{error}</p>
+                  <button 
+                    onClick={() => selectedTerritory && analyzeTerritory(selectedTerritory)}
+                    className="mt-4 px-4 py-2 bg-brand-blue text-white rounded-md hover:bg-brand-blue/90"
+                  >
+                    Retry Analysis
+                  </button>
+                </div>
+              </div>
+            ) : loading ? (
               <div className="bg-card p-8 rounded-lg border border-border text-center">
                 <div className="animate-spin w-8 h-8 border-2 border-brand-blue border-t-transparent rounded-full mx-auto mb-4"></div>
                 <p className="text-muted-foreground">Analyzing territory data...</p>
+                <p className="text-sm text-muted-foreground mt-2">This may take a few moments</p>
               </div>
             ) : territoryData ? (
               <div className="space-y-6">
@@ -115,17 +138,17 @@ function TerritoryAnalysis() {
                   </div>
                   
                   <div className="text-center">
-                    <div className={`text-6xl font-bold ${getScoreColor(territoryData.score)} mb-2`}>
-                      {territoryData.score}
+                    <div className={`text-6xl font-bold ${getScoreColor(territoryData.aiScore)} mb-2`}>
+                      {territoryData.aiScore}
                     </div>
                     <div className="w-full bg-muted rounded-full h-3 mb-4">
                       <div 
-                        className={`h-3 rounded-full ${getScoreBackground(territoryData.score)}`}
-                        style={{ width: `${territoryData.score}%` }}
+                        className={`h-3 rounded-full ${getScoreBackground(territoryData.aiScore)}`}
+                        style={{ width: `${territoryData.aiScore}%` }}
                       ></div>
                     </div>
-                    <p className="text-muted-foreground">
-                      {territoryData.score >= 85 ? "Excellent" : territoryData.score >= 70 ? "Good" : "Fair"} opportunity for franchise expansion
+                    <p className="text-muted-foreground capitalize">
+                      {territoryData.scoreRange} opportunity for franchise expansion
                     </p>
                   </div>
                 </div>
@@ -160,7 +183,7 @@ function TerritoryAnalysis() {
                       <h3 className="text-lg font-semibold text-foreground">Competition</h3>
                     </div>
                     <div className="text-3xl font-bold text-foreground mb-2">
-                      {territoryData.competition}
+                      {territoryData.competitorCount}
                     </div>
                     <p className="text-muted-foreground">Competing businesses nearby</p>
                   </div>
@@ -171,9 +194,42 @@ function TerritoryAnalysis() {
                       <h3 className="text-lg font-semibold text-foreground">Growth Rate</h3>
                     </div>
                     <div className="text-3xl font-bold text-foreground mb-2">
-                      {territoryData.growthRate}
+                      {territoryData.growthRate}%
                     </div>
                     <p className="text-muted-foreground">Annual population growth</p>
+                  </div>
+                </div>
+
+                {/* Detailed Insights */}
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                  <div className="bg-card p-6 rounded-lg border border-border">
+                    <h3 className="text-lg font-semibold text-foreground mb-4">Demographics</h3>
+                    <div className="space-y-3">
+                      {Object.entries(territoryData.demographicData.ageDistribution).map(([age, percentage]) => (
+                        <div key={age} className="flex justify-between items-center">
+                          <span className="text-muted-foreground">{age}</span>
+                          <span className="font-medium">{percentage}%</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="bg-card p-6 rounded-lg border border-border">
+                    <h3 className="text-lg font-semibold text-foreground mb-4">Market Data</h3>
+                    <div className="space-y-3">
+                      <div className="flex justify-between items-center">
+                        <span className="text-muted-foreground">Spending Power</span>
+                        <span className="font-medium">${territoryData.marketData.spendingPower.toLocaleString()}</span>
+                      </div>
+                      <div className="flex justify-between items-center">
+                        <span className="text-muted-foreground">Business Growth</span>
+                        <span className="font-medium">{territoryData.marketData.businessGrowth}%</span>
+                      </div>
+                      <div className="flex justify-between items-center">
+                        <span className="text-muted-foreground">Unemployment Rate</span>
+                        <span className="font-medium">{territoryData.marketData.unemploymentRate}%</span>
+                      </div>
+                    </div>
                   </div>
                 </div>
 
