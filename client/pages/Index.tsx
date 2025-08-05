@@ -52,6 +52,11 @@ function Index() {
           <div className="absolute top-20 right-20 w-72 h-72 bg-blue-400 rounded-full blur-3xl animate-float"></div>
           <div className="absolute bottom-20 left-20 w-96 h-96 bg-green-400 rounded-full blur-3xl animate-float stagger-2"></div>
         </div>
+
+        {/* Decorative dots */}
+        <div className="absolute top-40 right-32 w-2 h-2 bg-orange-400 rounded-full animate-pulse"></div>
+        <div className="absolute bottom-80 right-20 w-3 h-3 bg-yellow-400 rounded-full animate-pulse stagger-1"></div>
+        <div className="absolute top-80 right-40 w-1.5 h-1.5 bg-green-400 rounded-full animate-pulse stagger-2"></div>
         
         <div className="container mx-auto px-4 py-16 lg:py-24 relative">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
@@ -77,12 +82,12 @@ function Index() {
               </div>
 
               {/* CTA Buttons */}
-              <div className="flex flex-col sm:flex-row gap-4">
+              <div className="flex flex-col sm:flex-row gap-4 mb-8">
                 <button className="flex items-center justify-center space-x-2 px-8 py-4 bg-white text-blue-900 rounded-lg hover:bg-gray-100 transition-colors font-semibold group">
                   <span>Start Free Trial</span>
                   <ArrowRight className="h-5 w-5 group-hover:translate-x-1 transition-transform" />
                 </button>
-                
+
                 <button className="flex items-center justify-center space-x-3 px-8 py-4 bg-green-500 text-white rounded-lg hover:bg-green-600 transition-colors font-semibold">
                   <Play className="h-5 w-5" />
                   <span>Experience Live Demo</span>
@@ -90,13 +95,13 @@ function Index() {
               </div>
 
               {/* Benefits List */}
-              <div className="space-y-3">
+              <div className="space-y-4">
                 {benefits.map((benefit, index) => (
                   <div key={index} className="flex items-center space-x-3">
-                    <div className="w-5 h-5 bg-green-500 rounded-full flex items-center justify-center">
-                      <Check className="h-3 w-3 text-white" />
+                    <div className="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center">
+                      <Check className="h-4 w-4 text-white" />
                     </div>
-                    <span className="text-gray-300">{benefit}</span>
+                    <span className="text-white">{benefit}</span>
                   </div>
                 ))}
               </div>
