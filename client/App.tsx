@@ -10,12 +10,14 @@ function App() {
     <BrowserRouter>
       <div className="min-h-screen bg-background">
         <Navbar />
-        <Routes>
-          <Route path="/" element={<Index />} />
-          <Route path="/dashboard" element={<Dashboard />} />
-          <Route path="/analysis" element={<TerritoryAnalysis />} />
-          <Route path="*" element={<NotFound />} />
-        </Routes>
+        <main>
+          <Routes>
+            <Route path="/" element={<Index />} />
+            <Route path="/dashboard" element={<Dashboard />} />
+            <Route path="/analysis" element={<TerritoryAnalysis />} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </main>
       </div>
     </BrowserRouter>
   );
