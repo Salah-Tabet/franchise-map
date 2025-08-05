@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Map, Search, Brain, TrendingUp, MapPin, Star } from "lucide-react";
+import { Search, Brain, TrendingUp, MapPin, Star } from "lucide-react";
 
 function Index() {
   const [searchQuery, setSearchQuery] = useState("");
@@ -35,26 +35,6 @@ function Index() {
 
   return (
     <div className="min-h-screen bg-background">
-      {/* Navigation */}
-      <nav className="border-b border-border">
-        <div className="container mx-auto px-4 py-4">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center space-x-2">
-              <Map className="h-8 w-8 text-brand-blue" />
-              <span className="text-xl font-bold text-foreground">FranchiseMap</span>
-            </div>
-            <div className="hidden md:flex items-center space-x-6">
-              <a href="#features" className="text-muted-foreground hover:text-foreground">Features</a>
-              <a href="#pricing" className="text-muted-foreground hover:text-foreground">Pricing</a>
-              <a href="#contact" className="text-muted-foreground hover:text-foreground">Contact</a>
-              <button className="px-4 py-2 bg-brand-blue text-white rounded-md hover:bg-brand-blue/90">
-                Get Started
-              </button>
-            </div>
-          </div>
-        </div>
-      </nav>
-
       {/* Hero Section */}
       <section className="py-20 px-4">
         <div className="container mx-auto text-center">
@@ -168,13 +148,39 @@ function Index() {
       {/* Footer */}
       <footer className="py-12 px-4 border-t border-border">
         <div className="container mx-auto">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center space-x-2">
-              <Map className="h-6 w-6 text-brand-blue" />
-              <span className="font-semibold text-foreground">FranchiseMap</span>
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div className="md:col-span-2">
+              <div className="flex items-center space-x-2 mb-4">
+                <MapPin className="h-6 w-6 text-brand-blue" />
+                <span className="font-semibold text-foreground">FranchiseMap</span>
+              </div>
+              <p className="text-muted-foreground mb-4">
+                AI-powered franchise territory mapping and expansion platform helping businesses find the perfect locations for growth.
+              </p>
             </div>
+            <div>
+              <h3 className="font-semibold text-foreground mb-4">Platform</h3>
+              <ul className="space-y-2 text-muted-foreground">
+                <li><a href="#" className="hover:text-foreground">Features</a></li>
+                <li><a href="#" className="hover:text-foreground">Pricing</a></li>
+                <li><a href="#" className="hover:text-foreground">API</a></li>
+              </ul>
+            </div>
+            <div>
+              <h3 className="font-semibold text-foreground mb-4">Company</h3>
+              <ul className="space-y-2 text-muted-foreground">
+                <li><a href="#" className="hover:text-foreground">About</a></li>
+                <li><a href="#" className="hover:text-foreground">Contact</a></li>
+                <li><a href="#" className="hover:text-foreground">Support</a></li>
+              </ul>
+            </div>
+          </div>
+          <div className="border-t border-border mt-8 pt-8 flex items-center justify-between">
             <div className="text-sm text-muted-foreground">
               © 2024 FranchiseMap. All rights reserved.
+            </div>
+            <div className="text-sm text-muted-foreground">
+              Privacy Policy • Terms of Service
             </div>
           </div>
         </div>
