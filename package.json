@@ -1,5 +1,5 @@
 {
-  "name": "fusion-starter",
+  "name": "franchisemap-platform",
   "private": true,
   "type": "module",
   "pkg": {
@@ -13,16 +13,22 @@
   "scripts": {
     "dev": "vite",
     "dev:full": "concurrently \"npm run dev\" \"cd api && python app.py\"",
-    "build": "npm run build:client",
+    "build": "npm run build:client && npm run build:server",
     "build:client": "vite build",
     "build:server": "vite build --config vite.config.server.ts",
     "start": "node dist/server/node-build.mjs",
+    "build:netlify": "npm run build",
+    "generate": "drizzle-kit generate",
+    "migrate": "drizzle-kit migrate",
+    "studio": "drizzle-kit studio",
     "test": "vitest --run",
     "format.fix": "prettier --write .",
     "typecheck": "tsc"
   },
   "dependencies": {
-    "dotenv": "^17.2.0",
+    "@neondatabase/serverless": "^1.0.1",
+    "dotenv": "^17.2.1",
+    "drizzle-orm": "^0.44.4",
     "express": "^4.18.2",
     "i18next": "^25.3.2",
     "i18next-browser-languagedetector": "^8.2.0",
@@ -78,6 +84,7 @@
     "concurrently": "^8.2.0",
     "cors": "^2.8.5",
     "date-fns": "^3.6.0",
+    "drizzle-kit": "^0.31.4",
     "embla-carousel-react": "^8.3.0",
     "framer-motion": "^12.6.2",
     "globals": "^15.9.0",
